@@ -1,0 +1,122 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Base Resets ── */
+@layer base {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #35353A #1A1A1D;
+  }
+
+  *::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: #1A1A1D;
+    border-radius: 3px;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background: #35353A;
+    border-radius: 3px;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background: #525252;
+  }
+
+  ::selection {
+    background: rgba(37, 99, 235, 0.3);
+    color: #FAFAFA;
+  }
+}
+
+/* ── Component Utilities ── */
+@layer components {
+  .glass-panel {
+    @apply bg-surface-700/60 backdrop-blur-[16px] border border-white/[0.04] shadow-glass;
+  }
+
+  .glass-panel-solid {
+    @apply bg-surface-700 border border-white/[0.06] shadow-glass;
+  }
+
+  .glass-sidebar {
+    @apply bg-surface-800/80 backdrop-blur-[20px] border-r border-white/[0.04];
+  }
+
+  .status-badge {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium tracking-wide;
+  }
+
+  .status-normal {
+    @apply status-badge bg-safe/10 text-safe-light;
+  }
+
+  .status-danger {
+    @apply status-badge bg-danger/10 text-danger-light;
+  }
+
+  .status-warning {
+    @apply status-badge bg-warning/10 text-warning-light;
+  }
+
+  .status-info {
+    @apply status-badge bg-info/10 text-info-light;
+  }
+
+  .card-hover {
+    @apply transition-all duration-300 ease-out hover:border-white/[0.08] hover:shadow-glass-lg;
+  }
+
+  .nav-item {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium
+           text-neutral-400 transition-all duration-200 ease-out
+           hover:text-neutral-100 hover:bg-white/[0.04];
+  }
+
+  .nav-item-active {
+    @apply nav-item text-neutral-100 bg-white/[0.06];
+  }
+
+  .metric-value {
+    @apply text-2xl font-semibold tracking-tight;
+  }
+
+  .metric-label {
+    @apply text-xs font-medium text-neutral-500 uppercase tracking-wider;
+  }
+
+  .feed-overlay {
+    @apply absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent
+           opacity-0 transition-opacity duration-300;
+  }
+}
+
+/* ── Utility Animations ── */
+@layer utilities {
+  .animate-in {
+    animation: fade-in 0.3s ease-out forwards;
+  }
+
+  @keyframes shimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+  }
+
+  .shimmer {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .shimmer::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.03), transparent);
+    animation: shimmer 2s infinite;
+  }
+}
